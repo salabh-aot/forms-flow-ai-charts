@@ -598,6 +598,9 @@ camunda:
   websocket:
     messageType: TASK_EVENT #WEBSOCKET_MESSAGE_TYPE
     securityOrigin:   #WEBSOCKET_SECURITY_ORIGIN
+    # WEBSOCKET_CLIENT_IDS: Keycloak clients that may open the task-event socket, comma-separated. It must contain
+    # the process gateway's BPM_CLIENT_ID; otherwise BPM refuses the gateway and live task events stop.
+    clientIds: forms-flow-process-gateway
   ExternalDatabase:
     ExistingDatabaseHostKey: ""
     ExistingDatabasePortKey: ""

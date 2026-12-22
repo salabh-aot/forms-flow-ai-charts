@@ -101,6 +101,10 @@ has "checksum/websocket-key:" "forms-flow-bpm: restarts when the websocket key c
 if grep -A4 -F -- "- name: WEBSOCKET_ENCRYPT_KEY" "$OUT" | grep -qF -- 'name: "forms-flow-ai"'; then pass "forms-flow-bpm: websocket key from Secret forms-flow-ai by default"; else fail "forms-flow-bpm: websocket key source (default)"; fi
 render forms-flow-bpm --set formsflow.websocketKeySecret=my-ws || fail "forms-flow-bpm renders with websocketKeySecret"
 if grep -A4 -F -- "- name: WEBSOCKET_ENCRYPT_KEY" "$OUT" | grep -qF -- 'name: "my-ws"'; then pass "forms-flow-bpm: websocket key from formsflow.websocketKeySecret"; else fail "forms-flow-bpm: websocketKeySecret not used"; fi
+render forms-flow-bpm || fail "forms-flow-bpm renders"
+if grep -A1 -F -- "- name: WEBSOCKET_CLIENT_IDS" "$OUT" | grep -qF -- 'value: "forms-flow-process-gateway"'; then pass "forms-flow-bpm: only the gateway's client may open the task-event socket by default"; else fail "forms-flow-bpm: WEBSOCKET_CLIENT_IDS default"; fi
+render forms-flow-bpm --set 'camunda.websocket.clientIds=my-gateway\,other' || fail "forms-flow-bpm renders with camunda.websocket.clientIds"
+if grep -A1 -F -- "- name: WEBSOCKET_CLIENT_IDS" "$OUT" | grep -qF -- 'value: "my-gateway,other"'; then pass "forms-flow-bpm: WEBSOCKET_CLIENT_IDS from camunda.websocket.clientIds"; else fail "forms-flow-bpm: camunda.websocket.clientIds not used"; fi
 render forms-flow-web || fail "forms-flow-web renders"
 hasnt "REACT_APP_WEBSOCKET_ENCRYPT_KEY" "forms-flow-web: the websocket key is not sent to the browser"
 

@@ -212,6 +212,7 @@ https://<HOSTNAME>/camunda
 | `camunda.historyLevel`                    | History level setting for Camunda                                                               | `auto`                      |
 | `camunda.securityOrigin`                  | Allowed security origin for the application                                                     | `'*'`                       |
 | `camunda.logLevel`                        | Logging level for Camunda                                                                      | `INFO`                      |
+| `camunda.websocket.clientIds`             | Keycloak clients that may open the task-event socket (`WEBSOCKET_CLIENT_IDS`), comma-separated. Must contain the process gateway's `BPM_CLIENT_ID`. With `--set`, escape the comma: `a\,b` | `forms-flow-process-gateway` |
 | `mail.protocol`                  | The protocol used for mail configuration.                                                           | `smtp`                      |
 | `mail.from`                      | The sender's email address.                                                                          | `<DEFINE_ME>`               |
 | `mail.password`                  | Password for the email account.                                                                      | `<DEFINE_ME>`               |

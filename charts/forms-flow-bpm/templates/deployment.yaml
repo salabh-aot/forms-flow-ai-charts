@@ -247,6 +247,9 @@ spec:
             secretKeyRef:
               key: WEBSOCKET_ENCRYPT_KEY
               name: "{{ .Values.formsflow.websocketKeySecret | default .Values.formsflow.secret }}"
+        # Set here, not in the ConfigMap, so that a change restarts the pods.
+        - name: WEBSOCKET_CLIENT_IDS
+          value: {{ .Values.camunda.websocket.clientIds | quote }}
         - name: DATA_ANALYSIS_URL
           valueFrom:
             configMapKeyRef:
